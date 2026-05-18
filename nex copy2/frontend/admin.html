@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TMS — Admin Module</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="header-flex">
+    <div>
+      <h1>Transportation Management System — Admin Module</h1>
+      <div class="small">Administrators manage buses, drivers, routes, and schedules.</div>
+    </div>
+    <button id="logoutBtn" class="hidden">Logout</button>
+  </header>
+
+  <main>
+    <!-- Login Card -->
+    <section class="card" id="loginCard">
+      <div class="split">
+        <div>
+          <label for="username">Username</label>
+          <input id="username" value="admin" />
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input id="password" type="password" value="admin123" />
+        </div>
+      </div>
+      <div style="margin-top:10px" class="actions">
+        <button id="loginBtn">Login</button>
+      </div>
+      <div id="loginMsg" class="small" style="margin-top:10px"></div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section class="card hidden" id="adminCard">
+      <div class="actions" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr;">
+        <button data-tab="buses">Buses</button>
+        <button data-tab="drivers">Drivers</button>
+        <button data-tab="routes">Routes</button>
+        <button data-tab="schedules">Schedules</button>
+        <button data-tab="crawler">Crawler</button>
+        <a href="index.html" style="align-self:center;text-align:right">User Module</a>
+      </div>
+      <div id="adminMsg" class="small" style="margin-top:10px"></div>
+      <div id="tab-buses" class="card"></div>
+      <div id="tab-drivers" class="card hidden"></div>
+      <div id="tab-routes" class="card hidden"></div>
+      <div id="tab-schedules" class="card hidden"></div>
+      <div id="tab-crawler" class="card hidden">
+        <h3>Web Crawler — Import Bus Schedules</h3>
+        <div class="small" style="margin-bottom:24px;">Automatically import schedules from screenshots of timetables or public transport portal URLs.</div>
+        <div class="split" style="margin-bottom:24px;">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h4 style="margin-top:0;margin-bottom:12px;font-family:'Outfit',sans-serif;font-weight:700;">Option 1: Upload Table Image</h4>
+              <label for="crawlImage">Choose screenshot or photo of a schedule table</label>
+              <input type="file" id="crawlImage" accept="image/*" style="margin-bottom:16px;" />
+            </div>
+            <button id="crawlImageBtn">Scan Image</button>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h4 style="margin-top:0;margin-bottom:12px;font-family:'Outfit',sans-serif;font-weight:700;">Option 2: Paste Website URL</h4>
+              <label for="crawlUrl">Paste the transport agency schedule URL</label>
+              <input type="text" id="crawlUrl" placeholder="https://example.com/schedules" style="margin-bottom:16px;" />
+            </div>
+            <button id="crawlUrlBtn" style="background: var(--secondary-gradient);">Scrape URL</button>
+          </div>
+        </div>
+        <div id="crawlResults" class="small" style="margin-top:16px;padding:16px;background: var(--bg);border: 1.5px dashed var(--border);border-radius: var(--radius-md);display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/admin.js"></script>
+</body>
+</html>

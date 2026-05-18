@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TMS — User Module</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Transportation Management System — User Module</h1>
+      <div class="small">Students can search buses, view schedules/routes, and access driver contact details.</div>
+    </header>
+
+    <main>
+      <div class="row">
+        <section class="card">
+          <div class="inline">
+            <div>
+              <label for="q">Natural language search</label>
+              <input id="q" placeholder="e.g., bus from Campus to Downtown on Monday" />
+              <div class="small">Tip: include origin/destination/day keywords.</div>
+            </div>
+            <button id="searchBtn">Search</button>
+          </div>
+
+          <div id="searchMeta" class="small" style="margin-top:10px"></div>
+
+          <h3 style="margin:12px 0 6px">Results</h3>
+          <div class="split">
+            <div>
+              <div class="badge">Routes</div>
+              <div id="routes"></div>
+            </div>
+            <div>
+              <div class="badge">Buses / Drivers</div>
+              <div id="extras"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div>
+            <label for="routeSelect">View schedules by route</label>
+            <select id="routeSelect"></select>
+          </div>
+          <div style="margin-top:10px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Depart</th>
+                  <th>Arrive</th>
+                  <th>Bus</th>
+                  <th>Driver</th>
+                  <th>Prediction</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="card">
+        <div class="small">Admin? Open <a href="admin.html">Admin Module</a>.</div>
+      </div>
+    </main>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
