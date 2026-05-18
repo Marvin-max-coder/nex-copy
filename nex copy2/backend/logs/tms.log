@@ -1,0 +1,4 @@
+2026-05-18 18:14:58,113 - tms - WARNING - No OCR library available. Install easyocr or pytesseract for OCR support.
+2026-05-18 18:14:58,133 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:4000
+2026-05-18 18:14:58,133 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
