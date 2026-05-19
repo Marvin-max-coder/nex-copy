@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TMS — User Module</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Transportation Management System — User Module</h1>
+      <div class="small">Students can search buses, view schedules/routes, and access driver contact details.</div>
+    </header>
+
+    <main>
+      <div class="row">
+        <section class="card">
+          <div class="inline">
+            <div>
+              <label for="q">🔍 Natural Language Search</label>
+              <input id="q" placeholder="e.g., Bus BUS-01 or driver name or Amman to Irbid or Monday schedule" />
+              <div class="small">Search by: Route • Bus Number • Driver Name • Location • Day</div>
+            </div>
+            <button id="searchBtn">Search</button>
+          </div>
+
+          <div id="searchMeta" class="small" style="margin-top:10px; color: #0066cc; font-weight: bold;"></div>
+
+          <h3 style="margin:20px 0 12px">📋 Search Results</h3>
+          <div id="routes" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 12px;"></div>
+        </section>
+
+        <section class="card">
+          <div>
+            <label for="routeSelect">View all schedules by route</label>
+            <select id="routeSelect"></select>
+          </div>
+          <div style="margin-top:10px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Depart</th>
+                  <th>Arrive</th>
+                  <th>Bus</th>
+                  <th>Driver</th>
+                  <th>Prediction</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="card">
+        <div class="small">Admin? Open <a href="admin.html">Admin Module</a>.</div>
+      </div>
+    </main>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
